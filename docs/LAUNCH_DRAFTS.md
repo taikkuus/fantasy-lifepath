@@ -1,6 +1,6 @@
 # Launch drafts
 
-Use these drafts after hosted acceptance and owner approval. The URLs are the intended public locations.
+Use these drafts after owner approval. The links point to the live candidate and the public source repository.
 
 ## Stable GitHub release notes
 

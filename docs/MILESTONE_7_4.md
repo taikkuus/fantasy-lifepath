@@ -8,9 +8,9 @@ The independent source was extracted with the reviewed snapshot generator from m
 
 The owner created the independent repository and connected it to Cloud. The reviewed initial commit `114dd0c295220881e1ab8d6a750edd6bcd989eb9` was pushed to the public repository’s default branch, `main`, on December 14. Issues are enabled. The GitHub integration returned HTTP 403, **Resource not accessible by integration**, when asked to enable Pages or update the repository description and wiki settings. [Independent source](https://github.com/taikkuus/fantasy-lifepath) · [Initial independent CI run](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49189756856)
 
-The next step is to select **GitHub Actions** as the source in **Settings → Pages**. The deployment workflow takes the full reviewed revision on `main`, verifies the exact static directory in Chromium and Firefox, records its source and artifact identifiers, and runs both browsers against the deployed HTTPS site. [Pages settings](https://github.com/taikkuus/fantasy-lifepath/settings/pages) · [Deployment procedure](DEPLOYMENT.md) · [Release checklist](RELEASING.md)
+The owner selected **GitHub Actions** as the Pages source. Independent CI passed on the reviewed commit `893347d383bbef0baaffa728ed2a17ba32704cd4`. GitHub Pages reports a successful deployment at **01:16 UTC on December 14, 2026**, with HTTPS enforced. The workflow’s verification, deployment and hosted browser jobs all passed. [Independent CI](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49189956189) · [Deployment run](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49190301985) · [Live candidate](https://taikkuus.github.io/fantasy-lifepath/)
 
-The Pages deployment revision and artifact ID are pending. HTTPS, JavaScript and WASM MIME types, public routes and custom 404, hosted screenshots, network behavior, timings and hosted upgrade and rollback await deployment. The intended URL is [Fantasy Lifepath on GitHub Pages](https://taikkuus.github.io/fantasy-lifepath/). The historical fork retains its history and settings.
+GitHub deployment `8522757468` used Pages artifact `16707973085`, with archive digest `sha256:bce647e0e71a720fe1af817cbe94057febfdab8614e05139f4c5da16448846fb`. The deployment serves the reviewed `1.0.0-rc.2` build. The historical fork retains its history and settings. [Deployment procedure](DEPLOYMENT.md) · [Release checklist](RELEASING.md)
 
 ## Runtime security and distribution
 
@@ -28,11 +28,17 @@ The release inventory verifies the OGL and Section 15 notices, rules attribution
 
 The local candidate contains **41 files**, **16,188,688 bytes**, and file-manifest SHA-256 `f89b60097527f0e68aaf73e55cc6e9403960acaf8b1a8ec6888cc6bd4e710358`. The equivalent initial artifact used for the local upgrade and rollback has file-manifest SHA-256 `d381515a165033a27576b4bec716d35ebaf772a3961d9147aea33db704c3fb59`. The ZIP archive digest is separate from the canonical site file-manifest digest.
 
+## Hosted verification
+
+The GitHub-hosted Chromium and Firefox tests passed against the deployed HTTPS origin at 1280 and 390 px. The suite checked WebAssembly MIME types and initialization, app navigation and refresh, the custom 404, license notices, same-origin asset requests, portable and historical saves, two-tab conflicts, and storage and worker recovery. It exercised the 75-action parity paths on the hosted rules worker. The hosted test run used generated characters and isolated browser profiles.
+
+The run’s **hosted-acceptance** artifact contains the hosted screenshots and timing log. GitHub verified the upload. The Cloud environment could read the run and its artifact metadata but its egress policy blocked downloading the artifact from GitHub’s backing storage. Hosted acceptance is verified by the successful browser job and the artifact is available through GitHub. The upgrade and rollback evidence above comes from a controlled local origin test, with the same verified build and storage keys. [Hosted browser results](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49190301985/job/151324659039) · [Hosted screenshots and timing log](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49190301985/artifacts/16708357461)
+
 ## Performance
 
 The candidate starts with **15,782,523 bytes** of uncompressed entry page, assets and runtime files, matching the Milestone 7.3 initial resource total. The new compiled notices are requested only when opened.
 
-Timing is from local navigation to worker readiness, including worker launch, asset transfer, compilation and initialization. Cached samples reload with eligible files in cache. Action and replay medians include test-driver messaging. Public network transfer, startup phases and hosted latency remain unmeasured.
+Timing is from local navigation to worker readiness, including worker launch, asset transfer, compilation and initialization. Cached samples reload with eligible files in cache. Action and replay medians include test-driver messaging. Hosted cold and cached initialization and action timings are recorded in the hosted run summary and downloadable log. Those navigation-to-ready measurements combine network transfer, worker startup and initialization. They do not break out how much time each startup phase took. [Hosted measurements](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49190301985)
 
 | Browser and width | Cold | Cached | Action median | Replay median |
 | --- | ---: | ---: | ---: | ---: |
@@ -56,9 +62,10 @@ On the deployed HTTPS URL:
 ## Owner acceptance and launch drafts
 
 - [x] Create the independent repository and grant it to the Codex GitHub connection.
-- [ ] Configure GitHub Pages to use GitHub Actions.
-- [ ] Review the initial commit, local technical results and independent CI. Confirm the reviewed artifact and source revision for Pages.
-- [ ] Complete hosted and physical mobile acceptance, with an exported backup and tested rollback procedure.
+- [x] Configure GitHub Pages to use GitHub Actions.
+- [x] Verify the reviewed source and exact Pages artifact in independent CI.
+- [x] Verify the hosted candidate in Chromium and Firefox.
+- [ ] Complete physical mobile acceptance with an exported backup.
 - [ ] Approve the stable version, tag and release after accepting the hosted candidate.
 - [ ] Separately approve the community and publisher messages and the historical project-moved notice.
 

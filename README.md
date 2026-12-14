@@ -2,7 +2,7 @@
 
 **Sword of Cepheus 2e Character Creator** is a free, unofficial companion for building characters. Keep the applicable rulebooks at your table and work with your referee on outcomes that require adjudication.
 
-[Planned GitHub Pages address](https://taikkuus.github.io/fantasy-lifepath/) · [Report an application bug or rules discrepancy](https://github.com/taikkuus/fantasy-lifepath/issues/new/choose)
+[Open Fantasy Lifepath](https://taikkuus.github.io/fantasy-lifepath/) · [Report an application bug or rules discrepancy](https://github.com/taikkuus/fantasy-lifepath/issues/new/choose)
 
 ![Characteristic assignment](docs/screenshots/milestone-7.3/characteristics-1280.png)
 
