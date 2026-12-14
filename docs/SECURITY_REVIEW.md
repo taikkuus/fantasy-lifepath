@@ -1,6 +1,6 @@
 # Fantasy Lifepath security review
 
-Assessment date **December 14, 2026**. The candidate is `1.0.0-rc.2`, based on the accepted integration at `9b768f2f03edef0f60949596800ab09991d563c0`. The payload and browser data flow are verified locally. Hosted verification requires the independent repository and its Pages deployment.
+Stable release review, **December 14, 2026**. Version 1.0.0 uses the accepted rc.3 runtime and dependency locks. The release refresh checked PyPI for 31 installed and browser package versions and found no active advisories. GitHub reviewed advisories updated since December 14 UTC showed no new affected project package. The npm registry still lists Pyodide 314.0.8 as stable. No new release blocker was identified. The compiled component assessments and residual risks below still apply.
 
 ## What ships
 
@@ -39,7 +39,7 @@ Pyodide **314.0.8** is the latest stable version in the current 314 line. The av
 - Pages has limited project-controlled response headers. A separately served worker does not inherit every document CSP directive. Worker isolation separates compute and memory from the UI thread. Same-origin software, compromised build inputs, and browser/runtime defects retain authority over local data. Other applications sharing the same Pages origin should be treated as part of that trust boundary.
 - Bounded JSON and journal replay leave local resource-exhaustion risk within the input limits. Browser storage remains subject to privacy modes, clearing and quota. Keep backups and review supported Pyodide and browser updates.
 
-The review found no confirmed player-input route to the specific affected native or Rust code paths listed above. The public gate still requires a reviewed dependency and licensing disposition, a successful independent CI run and a confirmed artifact revision. The current publication blocker is repository creation/access. Record the approved source and recheck advisories before dispatching it. The review does not treat the package scanner or WebAssembly isolation as comprehensive security clearance. [Milestone status](MILESTONE_7_4.md)
+The review found no confirmed player-input route to the specific affected native or Rust code paths listed above. Recheck advisories and the exact artifact revision for each deployment. The review does not treat the package scanner or WebAssembly isolation as comprehensive security clearance. [Milestone status](MILESTONE_7_4.md)
 
 ## Docker fallback
 

@@ -1,6 +1,6 @@
 # Release procedure
 
-The review candidate is `1.0.0-rc.3`. Application SemVer, rules profiles and the save schema are independent.
+The stable release is [1.0.0](RELEASE_1_0_0.md). Application SemVer, rules profiles and the save schema are independent.
 
 ## Candidate deployment
 

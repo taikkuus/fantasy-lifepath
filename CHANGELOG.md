@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 · First stable release
+
+- Promotes the desktop and Android accepted build, including the mobile retirement layout and narrow Firefox save toolbar fixes.
+- Supports human and non-human lifepaths, optional generation settings, browser-local saves and JSON backup and transfer.
+- Retains existing save formats, rules profiles and storage identifiers. [Release notes](docs/RELEASE_1_0_0.md)
+
 ## 1.0.0-rc.3 · Mobile retirement layout
 
 - Retirement benefit tables, detail panels and actions fit narrow screens. Material descriptions wrap, and numeric table headings stay on one line.

@@ -1,4 +1,6 @@
-# Fantasy Lifepath
+# Fantasy Lifepath 1.0.0
+
+[Stable release notes](docs/RELEASE_1_0_0.md) · [GitHub release](https://github.com/taikkuus/fantasy-lifepath/releases/tag/v1.0.0)
 
 **Sword of Cepheus 2e Character Creator** is a free, unofficial companion for building characters. Keep the applicable rulebooks at your table and work with your referee on outcomes that require adjudication.
 

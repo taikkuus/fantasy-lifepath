@@ -237,13 +237,19 @@ def exercise(browser, origin, viewport, screenshots, *, hosted=False):
         screenshots.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=screenshots / f"characteristics-{viewport['width']}.png", animations="disabled")
     verify_failures(page, app)
-    for route, phrase in (("settings/", "Character Generation Settings"), ("about/", "unofficial"),
+    for route, phrase in (("settings/", "Character Generation Settings"), ("about/", f"Fantasy Lifepath v{VERSION} is an unofficial"),
+                          ("notices/software.txt", "Copyright (c) 2026 avorial"),
+                          ("notices/rules.txt", "Rules content and software notices"),
                           ("help/", "Character generation and validation run on this device."),
                           ("notices/ogl.txt", "Stellagama"), ("notices/runtime.txt", "Pyodide"),
                           ("notices/browser/compiled-runtime-notices.txt", "Expat 2.7.3"),
                           ("notices/browser/pydantic-core-rust-notices.txt", "pyo3 0.26.0")):
         loaded(page.goto(app + route))
         expect(page.locator("body")).to_contain_text(phrase)
+        if route == "about/":
+            expect(page.get_by_role("link", name="Report a bug or rules discrepancy")).to_have_attribute(
+                "href", "https://github.com/taikkuus/fantasy-lifepath/issues/new/choose"
+            )
         loaded(page.reload())
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert runtime_types.get(".wasm") == "application/wasm", runtime_types

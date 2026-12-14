@@ -2,7 +2,7 @@
 
 ## Decision
 
-Use a dedicated Pyodide worker for the release candidate. Native Python remains the rules implementation and regression reference. Keep the stateless FastAPI/Docker server for local fallback and migration testing. Review the supported interpreter and bundled dependencies before authorizing public distribution.
+Use a dedicated Pyodide worker for version 1.0.0. Native Python remains the rules implementation and regression reference. Keep the stateless FastAPI/Docker server for local fallback and migration testing. Review the supported interpreter and bundled dependencies before authorizing public distribution.
 
 | Option | Complexity, correctness and maintenance | Performance, hosting and security |
 | --- | --- | --- |
