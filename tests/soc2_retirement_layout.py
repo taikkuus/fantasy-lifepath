@@ -66,7 +66,8 @@ def check_layout(page, scene):
           problems.push(root.tagName + ' scroll width ' + root.scrollWidth);
         }
       }
-      const selector = '#controls :is(.benefit-details, .benefit-pools, table, .choice-form, fieldset, button, input)';
+      const selector = '.save-controls :is(label, select, input), ' +
+        '#controls :is(.benefit-details, .benefit-pools, table, .choice-form, fieldset, button, input)';
       for (const node of document.querySelectorAll(selector)) {
         const box = node.getBoundingClientRect();
         if (!box.width || !box.height) continue;
