@@ -6,11 +6,11 @@ The independent source was extracted with the reviewed snapshot generator from m
 
 ## Independent repository and deployment status
 
-The prepared first commit is on local `main` in the independent checkout. The destination is `taikkuus/fantasy-lifepath`, with issues enabled, wiki disabled and description **Unofficial Sword of Cepheus 2e character creator with browser-local saves**. On December 14, GitHub denied the connector both GraphQL repository creation and REST `POST /user/repos` with **Resource not accessible by integration**. GitHub returns 404 for the proposed destination under the same connection.
+The owner created the independent repository and connected it to Cloud. The reviewed initial commit `114dd0c295220881e1ab8d6a750edd6bcd989eb9` was pushed to the public repository’s default branch, `main`, on December 14. Issues are enabled. The GitHub integration returned HTTP 403, **Resource not accessible by integration**, when asked to enable Pages or update the repository description and wiki settings. [Independent source](https://github.com/taikkuus/fantasy-lifepath) · [Initial independent CI run](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49189756856)
 
-The independent repository needs to be created as an empty private repository and granted to the Codex GitHub connection. Push the independently reviewed `main`, verify its actual CI result, then apply the authorized visibility and Pages configuration. The workflow binds the publish input to a reviewed full revision on the intended repository’s `main`. It verifies the exact static directory, runs Chromium and Firefox before publishing, records the source and artifact identifiers, and follows deployment with actual HTTPS browser tests.
+The next step is to select **GitHub Actions** as the source in **Settings → Pages**. The deployment workflow takes the full reviewed revision on `main`, verifies the exact static directory in Chromium and Firefox, records its source and artifact identifiers, and runs both browsers against the deployed HTTPS site. [Pages settings](https://github.com/taikkuus/fantasy-lifepath/settings/pages) · [Deployment procedure](DEPLOYMENT.md) · [Release checklist](RELEASING.md)
 
-**Deployment revision, Pages artifact ID and independent GitHub Actions results are pending remote access.** The intended URL is [Fantasy Lifepath on GitHub Pages](https://taikkuus.github.io/fantasy-lifepath/). Its TLS, MIME responses, public routes and 404, hosted screenshots, network behavior, measurements and hosted upgrade/rollback remain unverified. The original fork retains its current history and settings. [Deployment procedure](DEPLOYMENT.md) · [Release checklist](RELEASING.md)
+The Pages deployment revision and artifact ID are pending. HTTPS, JavaScript and WASM MIME types, public routes and custom 404, hosted screenshots, network behavior, timings and hosted upgrade and rollback await deployment. The intended URL is [Fantasy Lifepath on GitHub Pages](https://taikkuus.github.io/fantasy-lifepath/). The historical fork retains its history and settings.
 
 ## Runtime security and distribution
 
@@ -55,7 +55,8 @@ On the deployed HTTPS URL:
 
 ## Owner acceptance and launch drafts
 
-- [ ] Create the private independent repository and grant it to the Codex GitHub connection.
+- [x] Create the independent repository and grant it to the Codex GitHub connection.
+- [ ] Configure GitHub Pages to use GitHub Actions.
 - [ ] Review the initial commit, local technical results and independent CI. Confirm the reviewed artifact and source revision for Pages.
 - [ ] Complete hosted and physical mobile acceptance, with an exported backup and tested rollback procedure.
 - [ ] Approve the stable version, tag and release after accepting the hosted candidate.
