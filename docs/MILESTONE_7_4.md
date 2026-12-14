@@ -1,10 +1,33 @@
 # Milestone 7.4 · Independent repository and candidate launch
 
-## Baseline and version
+## Stable release · 1.0.0
+
+The owner accepted the desktop and physical Android experience on `1.0.0-rc.3`, including the Goblin/Rogue retirement layout correction. The stable site uses the same rules, save schema and browser storage identifiers. All 41 files in the two local builds matched byte for byte after substituting the release version. [Open Fantasy Lifepath](https://taikkuus.github.io/fantasy-lifepath/) · [GitHub release v1.0.0](https://github.com/taikkuus/fantasy-lifepath/releases/tag/v1.0.0)
+
+| Release record | Value |
+| --- | --- |
+| Deployed source | [`ef0f4686465a5e6980ab112f41edfa0bfbde3e12`](https://github.com/taikkuus/fantasy-lifepath/commit/ef0f4686465a5e6980ab112f41edfa0bfbde3e12) |
+| Previous Pages revision | `2357630843c015d566af740e682029a8392ea6e0` |
+| Pages deployment | `8547852431`, December 14, 2026 at 20:29 UTC |
+| Pages artifact | `16807265209` |
+| Pages archive SHA-256 | `e24d7bda807cca57cb49878c364c67f7610e93f4f4598494e66dc40bf343ab2c` |
+| Local file manifest SHA-256 | `d45fd017cddfa75fa674e6f09d51cdc080520d01f8ac1ebd09a3e94be185c7fb` |
+
+The independent suite passed 764 native tests with one existing Starlette/httpx deprecation warning. The Chromium and Firefox checks covered worker parity, desktop and mobile creation, JSON import/export, and retirement choices at 320, 360, 390, 430 and 1280 CSS pixels. The security refresh identified no new release blocker. The existing compiled runtime and attribution assessments apply. [Independent CI](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49384565303) · [Deployment](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49384595080) · [Security](SECURITY_REVIEW.md) · [Licensing](LICENSING_REVIEW.md)
+
+The hosted Chromium and Firefox tests passed on the public HTTPS site. Each browser saved a generated character with the previous build at the Pages origin, loaded 1.0.0 and resumed the identical IndexedDB record. Checks also passed for worker initialization, version and Help pages, licensing notices, the issue link, JSON transfer and the retirement layouts. GitHub published the stable release from the annotated tag `v1.0.0` on the deployed source above. [Hosted checks](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49384595080/job/151994686585) · [Screenshots and log](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49384595080/artifacts/16807225428)
+
+The historical fork now points to the independent application and repository. The transition added five lines to its README. Both historical verification workflows passed. [Historical notice](https://github.com/taikkuus/sword-of-cepheus-character-generator/commit/ac53af8fff7bd7b06c209ffc6e9a276f06a2e0e5)
+
+For maintenance, review the Pages deployment action and its artifact upload dependency when updated pins are available. GitHub ran these Node.js 20 actions under Node.js 24 and issued deprecation warnings. Keep monitoring the pinned browser runtime and its bundled dependencies.
+
+Safari and iOS remain unverified. Keep JSON backups because browser storage is local and can be cleared. Milestones 5 and 6 remain deferred. Future enhancements include dedicated playable and printable sheets, Foundry support and NPC generation.
+
+## Candidate baseline and version
 
 The independent source was extracted with the reviewed snapshot generator from merged historical `main` at `9b768f2f03edef0f60949596800ab09991d563c0`. GitHub confirms PR #9 merged and the integration tree matches the accepted head `72ec990bac5609c7d2d443cfb82e07193a62a4ed`. The independent repository starts a new history. Rules modules, catalogs, historical profiles, storage keys and save schema have the accepted content. The launch candidate was **1.0.0-rc.2**. The changes covered distribution notices, verification, configuration and documentation. [Accepted PR](https://github.com/taikkuus/sword-of-cepheus-character-generator/pull/9) · [Extraction and provenance](SOURCE_TRANSITION.md)
 
-## Independent repository and deployment status
+## Initial independent repository and candidate deployment
 
 The owner created the independent repository and connected it to Cloud. The reviewed initial commit `114dd0c295220881e1ab8d6a750edd6bcd989eb9` was pushed to the public repository’s default branch, `main`, on December 14. Issues are enabled. The GitHub integration returned HTTP 403, **Resource not accessible by integration**, when asked to enable Pages or update the repository description and wiki settings. [Independent source](https://github.com/taikkuus/fantasy-lifepath) · [Initial independent CI run](https://github.com/taikkuus/fantasy-lifepath/actions/runs/49189756856)
 
@@ -18,7 +41,7 @@ Retain Pyodide 314.0.8, CPython 3.14.2, Emscripten 5.0.3 and the pinned five whe
 
 The release inventory verifies the OGL and Section 15 notices, rules attribution, unchanged upstream MIT notice, exact browser wheel licenses and additional compiled and Rust notices. About links directly to the compiled and Rust notices. The source and emitted artifact exclude private inputs and Traveller functionality. [Security review](SECURITY_REVIEW.md) · [Licensing review](LICENSING_REVIEW.md)
 
-## Independent local verification
+## Initial candidate local verification
 
 - **Native:** 764 fantasy tests passed. The test dependency emitted one existing Starlette/httpx deprecation warning. The independent suite contains only fantasy tests.
 - **Browser:** Chromium 156 and Firefox ESR 153.8 ran the static artifact at desktop and 390 px. The deterministic parity paths cover 75 commands, including Centaur adjustments, Dwarf Sorcery and spell entitlements, Revenant transformation, optional generation, career switching and separate benefit pools. Firefox ESR was driven by Selenium locally because the Playwright Firefox download host is restricted in Cloud. Full automated Firefox browser acceptance is configured in CI. The workflow passes actionlint 1.7.12 locally.
@@ -28,7 +51,7 @@ The release inventory verifies the OGL and Section 15 notices, rules attribution
 
 The local candidate contains **41 files**, **16,188,688 bytes**, and file-manifest SHA-256 `f89b60097527f0e68aaf73e55cc6e9403960acaf8b1a8ec6888cc6bd4e710358`. The equivalent initial artifact used for the local upgrade and rollback has file-manifest SHA-256 `d381515a165033a27576b4bec716d35ebaf772a3961d9147aea33db704c3fb59`. The ZIP archive digest is separate from the canonical site file-manifest digest.
 
-## Hosted verification
+## Initial candidate hosted verification
 
 The GitHub-hosted Chromium and Firefox tests passed against the deployed HTTPS origin at 1280 and 390 px. The suite checked WebAssembly MIME types and initialization, app navigation and refresh, the custom 404, license notices, same-origin asset requests, portable and historical saves, two-tab conflicts, and storage and worker recovery. It exercised the 75-action parity paths on the hosted rules worker. The hosted test run used generated characters and isolated browser profiles.
 
@@ -47,7 +70,7 @@ Timing is from local navigation to worker readiness, including worker launch, as
 | Firefox ESR 153.8, 1280 px | 7.55 s | 7.42 s | 21.3 ms | 18.9 ms |
 | Firefox ESR 153.8, 390 px | 8.48 s | 5.77 s | — | — |
 
-Milestone 7.3 measured roughly 5–8 seconds in a comparable local environment. Current localhost timings include CPU and browser-cache variation and do not establish performance on physical mobile hardware. The app retains its loading indicator. Safari and physical mobile devices are unverified. [Milestone 7.3 baseline](BROWSER_EXECUTION.md)
+Milestone 7.3 measured roughly 5–8 seconds in a comparable local environment. Current localhost timings include CPU and browser-cache variation and do not establish performance on physical mobile hardware. The app retains its loading indicator. Physical mobile testing followed this initial benchmark. Safari remains unverified. [Milestone 7.3 baseline](BROWSER_EXECUTION.md)
 
 ## Physical mobile acceptance
 
@@ -69,14 +92,16 @@ The independent browser suite now retires a Goblin/Rogue and a Commoner in Chrom
 
 On a physical phone, refresh the [published candidate](https://taikkuus.github.io/fantasy-lifepath/) and check **About v1.0.0-rc.3**. Resume the Goblin/Rogue character and open **Roll for a material benefit** in the Rogue pool. Check that reward descriptions wrap, **Roll** takes one line, and both the confirm and cancel controls are visible by scrolling vertically. Toggle the bonus if available, switch to gold, return to materials and cancel. Refresh again to verify the same character is available.
 
-## Owner acceptance and launch drafts
+## Owner acceptance
 
 - [x] Create the independent repository and grant it to the Codex GitHub connection.
 - [x] Configure GitHub Pages to use GitHub Actions.
 - [x] Verify the reviewed source and exact Pages artifact in independent CI.
 - [x] Verify the hosted candidate in Chromium and Firefox.
-- [ ] Complete physical mobile acceptance with an exported backup.
-- [ ] Approve the stable version, tag and release after accepting the hosted candidate.
-- [ ] Separately approve the community and publisher messages and the historical project-moved notice.
+- [x] Owner completed desktop and physical Android acceptance, including the retirement correction.
+- [x] Owner approved stable 1.0.0, the annotated tag and GitHub release.
+- [x] Owner approved the historical README transition.
 
-[Draft stable notes, community announcement, publisher follow-up and historical notice](LAUNCH_DRAFTS.md)
+The community and publisher messages are prepared for the owner to send separately.
+
+[Stable release notes](RELEASE_1_0_0.md)

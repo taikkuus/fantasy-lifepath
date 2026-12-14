@@ -10,12 +10,12 @@ The stable release is [1.0.0](RELEASE_1_0_0.md). Application SemVer, rules profi
 - [ ] Confirm the HTTPS site and post-deployment browser tests. Back up a test character and verify same-origin persistence on update and rollback.
 - [ ] Ask the owner to complete physical mobile acceptance. [Mobile checklist](MILESTONE_7_4.md#physical-mobile-acceptance)
 
-## Stable v1.0.0
+## Stable releases
 
-- [ ] Obtain the owner’s acceptance of the hosted candidate and authorization for the stable release.
-- [ ] In a reviewed change, set `FANTASY_VERSION=1.0.0` in `Dockerfile.fantasy` and update the changelog and [draft release notes](LAUNCH_DRAFTS.md#stable-github-release-notes). Use the same reviewed functionality.
-- [ ] Verify the stable commit and artifact, run the hosted acceptance checks, and record the stable deployment identity and restoration commit.
-- [ ] With owner approval, tag the verified source `v1.0.0` and publish the stable GitHub release.
-- [ ] Obtain separate approval to post announcements, contact Stellagama or add the project-moved notice. [Drafts](LAUNCH_DRAFTS.md)
+- Record owner acceptance and release authorization for the candidate.
+- Set `FANTASY_VERSION` in `Dockerfile.fantasy`, update the changelog and prepare release notes. Compare the emitted artifact with the accepted candidate.
+- Verify the source and artifact and run the hosted acceptance checks. Record the deployment digest and previous revision.
+- Create an annotated version tag on the verified commit. Publish the GitHub release from that tag with the approved notes.
+- Obtain separate approval for community posts and publisher contact.
 
-[Deployment and rollback](DEPLOYMENT.md) · [Security assessment](SECURITY_REVIEW.md) · [Distribution assessment](LICENSING_REVIEW.md)
+[Release 1.0.0](MILESTONE_7_4.md) · [Deployment and rollback](DEPLOYMENT.md) · [Security assessment](SECURITY_REVIEW.md) · [Distribution assessment](LICENSING_REVIEW.md)
