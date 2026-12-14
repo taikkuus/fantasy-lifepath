@@ -1,0 +1,45 @@
+name: Bug report
+description: Report unexpected Fantasy Lifepath behavior.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do before the problem happened?
+      placeholder: "1. Open...\n2. Choose...\n3. Click..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Fantasy Lifepath version
+      description: Copy the version from About and say whether you used the static site or the local HTTP fallback.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: "Chrome 126, Firefox 127, Safari 18, etc."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes or screenshots
+      description: Use generated examples. Crop names and omit personal saves and private rulebooks.

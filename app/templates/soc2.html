@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  {% if browser_rules %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">{% endif %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create and save Sword of Cepheus 2e characters with Fantasy Lifepath, an unofficial community character generator.">
+  <title>Fantasy Lifepath · Sword of Cepheus 2e Character Creator</title>
+  <link rel="icon" type="image/png" href="{{ asset('fantasy-lifepath.png') }}">
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/soc2.css?v=13') }}">
+  {% if browser_rules %}<script src="{{ asset('js/soc2-worker-client.js') }}" defer></script>{% endif %}
+  <script id="soc2-catalog" type="application/json">{{ catalog | tojson }}</script>
+  <script src="{{ asset('js/soc2-details.js?v=2') }}" defer></script>
+  <script src="{{ asset('js/soc2-settings.js?v=4') }}" defer></script>
+  <script src="{{ asset('js/soc2-storage.js?v=1') }}" defer></script>
+  <script src="{{ asset('js/soc2.js?v=15') }}" defer></script>
+  <script src="{{ asset('js/soc2-library.js?v=4') }}" defer></script>
+</head>
+<body class="soc2">
+  <header class="terminal-header">
+    <h1>Fantasy Lifepath</h1>
+    <p>Sword of Cepheus 2e Character Creator · Unofficial community tool</p>
+    <nav class="fantasy-info-links" aria-label="App information">
+      <a href="{{ route('help') }}">Help</a>
+      <a href="{{ route('about') }}">About <span>v{{ fantasy_version }}</span></a>
+    </nav>
+  </header>
+  <nav class="save-controls" aria-label="Character saves">
+    <button class="btn" id="new-character">New character</button>
+    <label>Resume <select id="saved-character" aria-label="Resume"><option value="">Choose a saved character</option></select></label>
+    <a class="btn" href="{{ route('settings') }}">Generation settings</a>
+    <button class="btn" id="manage-characters" type="button">Manage characters</button>
+    <button class="btn" id="export-character" disabled>Export JSON</button>
+    <label>Import JSON <input id="import-character" type="file" accept=".json,application/json"></label>
+  </nav>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <main class="layout">
+    <aside class="sheet fantasy-panel" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">Character summary</h2>
+      <div id="summary"></div>
+    </aside>
+    <section class="stage fantasy-panel" aria-labelledby="phase-title">
+      <h2 id="phase-title" tabindex="-1">Character setup</h2>
+      <p id="term-context"></p>
+      <p id="explanation"></p>
+      <div id="event-context"></div>
+      <div id="last-roll" aria-live="polite"></div>
+      <div id="controls"></div>
+    </section>
+    <aside class="log-panel fantasy-panel" aria-labelledby="log-title">
+      <h2 id="log-title">Lifepath log</h2>
+      <div id="history"></div>
+    </aside>
+  </main>
+  <dialog id="generation-settings-dialog" class="character-dialog" aria-labelledby="settings-dialog-title">
+    <div class="manager-toolbar">
+      <h2 id="settings-dialog-title">Character Generation Settings</h2>
+      <form method="dialog"><button class="btn" type="submit">Close</button></form>
+    </div>
+    <div id="generation-settings-content"></div>
+  </dialog>
+  <div id="mechanical-detail" popover="manual" role="dialog" aria-labelledby="mechanical-detail-title"></div>
+  <dialog class="character-dialog" id="character-manager" aria-labelledby="character-manager-title">
+    <div class="manager-toolbar">
+      <h2 id="character-manager-title">Manage characters</h2>
+      <form method="dialog"><button type="submit" class="btn">Close</button></form>
+    </div>
+    <p>Characters are saved in this browser for this site address, including its port and protocol. They don’t sync between browsers or devices. Clearing site data, private browsing, or storage restrictions may remove or prevent saves. Export JSON for a portable backup.</p>
+    <p id="legacy-save-notice" hidden>Older server saves are still listed by this browser. Use the local migration tool or import your JSON backups to recover them here.</p>
+    {% if legacy_saves %}
+    <button class="btn" id="migrate-characters" type="button">Migrate older saves</button>
+    <p>Copies server saves from the old browser list and keeps the original files.</p>
+    {% endif %}
+    <div class="manager-toolbar">
+      <label>Search characters <input id="character-search" type="search" autofocus></label>
+      <label>Sort by name
+        <select id="character-sort" aria-label="Sort by name"><option value="asc">A–Z</option><option value="desc">Z–A</option></select>
+      </label>
+    </div>
+    <div class="manager-toolbar">
+      <button class="btn" id="select-matching" type="button" disabled>Select all matching</button>
+      <button class="btn delete-save" id="delete-selected" type="button" disabled>Permanently delete selected</button>
+      <button class="btn" id="clear-selected" type="button" disabled>Clear selection</button>
+    </div>
+    <p id="character-count" aria-live="polite"></p>
+    <p id="character-selection" aria-live="polite"></p>
+    <p id="character-manager-status" role="status"></p>
+    <ul id="character-list" class="character-list" aria-label="Saved characters"></ul>
+  </dialog>
+  <dialog class="character-dialog" id="confirm-deletion" aria-labelledby="confirm-deletion-title" aria-describedby="confirm-deletion-warning">
+    <h2 id="confirm-deletion-title">Permanently delete character saves?</h2>
+    <p id="confirm-deletion-warning">This removes the listed characters from this browser. Keep separate JSON backups if you might want to restore them.</p>
+    <ul id="confirm-deletion-list"></ul>
+    <form method="dialog">
+      <button class="btn" value="cancel" autofocus>Cancel</button>
+      <button class="btn delete-save" value="delete">Delete permanently</button>
+    </form>
+  </dialog>
+</body>
+</html>
