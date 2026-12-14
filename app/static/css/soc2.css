@@ -43,7 +43,7 @@
   max-height: calc(100vh - 2rem);
   overflow: auto;
 }
-.soc2 #controls { display: grid; gap: .75rem; }
+.soc2 #controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .soc2 form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
 .soc2 fieldset { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; }
 .soc2 ol, .soc2 ul { padding-left: 1.2rem; }
@@ -61,8 +61,8 @@
   color: var(--accent, #7ef2cb);
   font-weight: bold;
 }
-.soc2 .choice-form { display: grid; gap: .65rem; justify-items: start; }
-.soc2 .choice-form fieldset { display: block; width: 100%; }
+.soc2 .choice-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; justify-items: start; }
+.soc2 .choice-form fieldset { display: block; width: 100%; min-width: 0; }
 .soc2 legend { font-weight: bold; }
 .soc2 .decision-grid {
   display: grid;
@@ -94,7 +94,8 @@
 .soc2 table { width: 100%; border-collapse: collapse; text-align: left; }
 .soc2 caption { text-align: left; font-weight: bold; padding-block: .4rem; }
 .soc2 th, .soc2 td { padding: .35rem .45rem; border-bottom: 1px solid var(--border, #3c6159); }
-.soc2 th:nth-child(2), .soc2 td:nth-child(2) { white-space: nowrap; }
+.soc2 .benefit-table .benefit-number,
+.soc2 .service-table :is(th, td):first-child { width: 1%; white-space: nowrap; }
 .soc2 summary { cursor: pointer; }
 .soc2 .detail-form { display: grid; justify-items: start; margin-block: .4rem; }
 .soc2 textarea { width: 100%; min-height: 5em; font: inherit; color: inherit; background: var(--bg, #111b1b); }
@@ -145,6 +146,7 @@
 .soc2 .completed-sheet > section > h3 { margin-top: 0; }
 .soc2 .career-preview h3 { margin-top: 1.2rem; }
 .soc2 .event-card h4 { margin: .6rem 0 .3rem; }
+.soc2 .benefit-details { grid-template-columns: minmax(0, 1fr); }
 .soc2 .benefit-details h3 { margin-top: .2rem; }
 
 @media (min-width: 841px) {

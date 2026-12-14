@@ -18,6 +18,7 @@ from app import soc2_service as service
 from app.fantasy_meta import VERSION
 from tests.soc2_browser_smoke import browser_document, start_lifepath
 from tests.soc2_persistence_smoke import button, heading
+from tests.soc2_retirement_layout import enter_retirement, exercise_retirement_layout, open_benefit, retirement_fixtures
 from tests.soc2_worker_paths import exercise_paths
 
 expect.set_options(timeout=20000)
@@ -188,6 +189,7 @@ def exercise(browser, origin, viewport, screenshots, *, hosted=False):
     page.evaluate("() => fantasyRules.connect()")
     cold = (perf_counter() - start) * 1000
     expect(page).to_have_title("Fantasy Lifepath · Sword of Cepheus 2e Character Creator")
+    expect(page.get_by_role("link", name=f"About v{VERSION}")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     if viewport["width"] > 800:
         metrics = exercise_paths(lambda operation, body: send(page, operation, body))
@@ -259,6 +261,35 @@ def exercise(browser, origin, viewport, screenshots, *, hosted=False):
     context.close()
 
 
+def verify_upgrade(browser, app, previous_site):
+    """Serve the previous release on the target origin until it creates a local save."""
+    with browser.new_context(viewport={"width": 390, "height": 844}) as context:
+        def serve_previous(route):
+            relative = urlsplit(route.request.url).path.removeprefix("/fantasy-lifepath/")
+            path = previous_site / "fantasy-lifepath" / relative
+            route.fulfill(path=path / "index.html" if path.is_dir() else path)
+
+        context.route(app + "**", serve_previous)
+        page = context.new_page()
+        loaded(page.goto(app))
+        page.evaluate("() => fantasyRules.connect()")
+        old_version = page.get_by_role("link", name="About v", exact=False).inner_text()
+        assert old_version != f"About v{VERSION}"
+        rogue, _, _ = retirement_fixtures()
+        enter_retirement(page, rogue)
+        previous = browser_document(page)
+
+        context.unroute_all()
+        loaded(page.reload())
+        page.evaluate("() => fantasyRules.connect()")
+        expect(page.get_by_role("link", name=f"About v{VERSION}")).to_be_visible()
+        heading(page, "Spend retirement benefits")
+        assert browser_document(page) == previous
+        page.get_by_role("group", name="Retirement benefit pools").get_by_role("button", name="Rogue").click()
+        open_benefit(page, "material")
+        print(f"{browser.browser_type.name}: {old_version.removeprefix('About ')} save resumed unchanged on v{VERSION}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     target = parser.add_mutually_exclusive_group(required=True)
@@ -266,6 +297,7 @@ def main():
     target.add_argument("--url", help="Hosted HTTPS project URL ending in /fantasy-lifepath/")
     parser.add_argument("--browser", choices=("chromium", "firefox", "both"), default="both")
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--previous-site", type=Path, help="Previous static build for a same-origin save upgrade test")
     args = parser.parse_args()
     if args.url:
         url = urlsplit(args.url)
@@ -282,6 +314,10 @@ def main():
                 for width, height in ((1280, 900), (390, 844)):
                     exercise(browser, origin, {"width": width, "height": height},
                              args.screenshots if name == "chromium" else None, hosted=bool(args.url))
+                exercise_retirement_layout(browser, f"{origin}/fantasy-lifepath/",
+                                           args.screenshots if name == "chromium" else None)
+                if args.previous_site:
+                    verify_upgrade(browser, f"{origin}/fantasy-lifepath/", args.previous_site)
 
 
 if __name__ == "__main__":

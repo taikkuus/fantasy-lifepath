@@ -1,6 +1,6 @@
 # Release procedure
 
-The review candidate remains `1.0.0-rc.2`. Application SemVer, rules profiles and the save schema are independent.
+The review candidate is `1.0.0-rc.3`. Application SemVer, rules profiles and the save schema are independent.
 
 ## Candidate deployment
 

@@ -8,6 +8,8 @@ Run each release build in a fresh output directory. The artifact for GitHub Page
 
 After release authorization, configure the new repository’s Pages source as **GitHub Actions**. Set reviewers on the `github-pages` environment where available. The **Fantasy static site** workflow verifies the generated site before running Pages deployment. Deployment requires manual dispatch from `main` of `taikkuus/fantasy-lifepath` with the publish input checked and the full reviewed main commit entered in the revision input. The verification summary records the source commit, static file-manifest SHA-256 and uploaded Pages artifact ID. The deployment is followed by Chromium and Firefox checks of the public HTTPS URL. Ordinary pushes and pull requests run verification. [Release checklist](RELEASING.md)
 
+Supply the previous Pages commit in `previous_revision` to include a same-origin save upgrade test in the hosted checks. Each browser opens the prior static build in an isolated context at the Pages URL and saves a test character. It then loads the live deployment in the same context and resumes the character from IndexedDB.
+
 ## Backups and upgrades
 
 Before an upgrade, export a few representative characters and keep the last verified source commit or Pages artifact. Build the release and serve it at the same origin to preserve IndexedDB and generation settings. Reload, resume a completed and a pending save, perform one action, and re-export. The engine archive and runtime use a content-derived path and CSS/JS URLs carry the corresponding version token. An open tab can continue using its loaded worker. After an upgrade, reload tabs so all tabs use the same build.

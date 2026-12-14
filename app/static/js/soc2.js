@@ -1249,7 +1249,7 @@ function outcomeDetail(value) {
 }
 
 function benefitTable(career, mode = "preview") {
-  const table = element("table");
+  const table = element("table", undefined, "benefit-table");
   const materials = character.derived.career_materials[career.id] || career.materials;
   const numbered = mode !== "preview";
   const columns = [
@@ -1260,7 +1260,7 @@ function benefitTable(career, mode = "preview") {
   const caption = element("caption", numbered ? `${columns[1]} results` : "Retirement benefit tables");
   const headers = element("tr");
   for (const name of columns) {
-    const head = element("th", name);
+    const head = element("th", name, name === "Material reward" ? undefined : "benefit-number");
     head.scope = "col";
     headers.append(head);
   }
@@ -1270,8 +1270,8 @@ function benefitTable(career, mode = "preview") {
   career.gold.forEach((gold, index) => {
     const row = element("tr");
     const material = materials[index];
-    if (numbered) row.append(element("td", index + 1));
-    if (mode !== "material") row.append(element("td", `${gold} GP`));
+    if (numbered) row.append(element("td", index + 1, "benefit-number"));
+    if (mode !== "material") row.append(element("td", `${gold} GP`, "benefit-number"));
     if (mode !== "gold") {
       const description = character.data_version === "human-2" && material === "Endurance"
         ? "Records an entitlement under the original rules for this save." : catalog.materials[material];

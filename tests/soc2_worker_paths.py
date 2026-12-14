@@ -11,6 +11,21 @@ def normalized(packet):
     return json.loads(json.dumps(packet))
 
 
+def command_with_faces(save, action, faces):
+    state = service.Save.model_validate(save)
+    for index in range(1, 20000):
+        command = {
+            "revision": state.revision,
+            "action_id": str(UUID(int=(state.revision + 1) * 65536 + index, version=4)),
+            "action": action,
+        }
+        parsed = service.Command.model_validate(command)
+        die = action_die(state, parsed)
+        if tuple(die(6) for _ in faces) == faces:
+            return command
+    raise AssertionError("No matching deterministic dice")
+
+
 class Lifepath:
     def __init__(self, request, metrics, species=None, **options):
         self.request = request
@@ -47,16 +62,7 @@ class Lifepath:
     def act(self, kind, *faces, **fields):
         if kind == "resolve":
             fields["choice_id"] = self.state["pending"]["id"]
-        state = service.Save.model_validate(self.save)
-        for index in range(1, 20000):
-            command = {"revision": state.revision, "action_id": str(UUID(int=(state.revision + 1) * 65536 + index, version=4)),
-                       "action": {"kind": kind, **fields}}
-            parsed = service.Command.model_validate(command)
-            die = action_die(state, parsed)
-            if tuple(die(6) for _ in faces) == faces:
-                break
-        else:
-            raise AssertionError("No matching deterministic dice")
+        command = command_with_faces(self.save, {"kind": kind, **fields}, faces)
         body = {"save": self.save, "command": command}
         expected = normalized(service.process("actions", body, dice_for=action_die))
         self.packet = self.timed("action", "actions", body)

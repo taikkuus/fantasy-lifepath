@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.3 · Mobile retirement layout
+
+- Retirement benefit tables, detail panels and actions fit narrow screens. Material descriptions wrap, and numeric table headings stay on one line.
+- Browser regression coverage exercises retirement benefits at 320, 360, 390, 430 and 1280 CSS pixels in Chromium and Firefox.
+
 ## 1.0.0-rc.2 · Browser execution and source separation
 
 - Runs the existing Python rules engine in a dedicated browser worker with pinned, same-origin Pyodide and Python packages.

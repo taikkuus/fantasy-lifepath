@@ -15,6 +15,10 @@ on:
         description: Full commit SHA of the reviewed main revision (required to publish)
         type: string
         required: false
+      previous_revision:
+        description: Previously published commit for a same-origin browser save upgrade test
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -124,9 +128,25 @@ jobs:
           python -m pip install --upgrade pip==26.3.1
           python -m pip install -r requirements-fantasy-dev.txt
           python -m playwright install --with-deps chromium firefox
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: inputs.previous_revision != ''
+        with:
+          ref: ${{ inputs.previous_revision }}
+          path: previous-release
+          persist-credentials: false
+      - name: Build the previous release for the save upgrade test
+        if: inputs.previous_revision != ''
+        working-directory: previous-release
+        run: python scripts/build_fantasy.py --output "$RUNNER_TEMP/previous-site"
       - name: Verify the published HTTPS site
+        env:
+          PREVIOUS_REVISION: ${{ inputs.previous_revision }}
         run: |
-          python -m tests.soc2_static_smoke --url https://taikkuus.github.io/fantasy-lifepath/ --screenshots hosted-screenshots | tee hosted-verification.log
+          args=()
+          if [[ -n "$PREVIOUS_REVISION" ]]; then
+            args+=(--previous-site "$RUNNER_TEMP/previous-site")
+          fi
+          python -m tests.soc2_static_smoke --url https://taikkuus.github.io/fantasy-lifepath/ --screenshots hosted-screenshots "${args[@]}" | tee hosted-verification.log
           cat hosted-verification.log >> "$GITHUB_STEP_SUMMARY"
         shell: bash
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

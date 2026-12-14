@@ -2,7 +2,7 @@
 
 ## Baseline and version
 
-The independent source was extracted with the reviewed snapshot generator from merged historical `main` at `9b768f2f03edef0f60949596800ab09991d563c0`. GitHub confirms PR #9 merged and the integration tree matches the accepted head `72ec990bac5609c7d2d443cfb82e07193a62a4ed`. The independent repository starts a new history. Rules modules, catalogs, historical profiles, storage keys and save schema have the accepted content. The candidate remains **1.0.0-rc.2**. The changes cover distribution notices, verification, configuration and documentation. [Accepted PR](https://github.com/taikkuus/sword-of-cepheus-character-generator/pull/9) · [Extraction and provenance](SOURCE_TRANSITION.md)
+The independent source was extracted with the reviewed snapshot generator from merged historical `main` at `9b768f2f03edef0f60949596800ab09991d563c0`. GitHub confirms PR #9 merged and the integration tree matches the accepted head `72ec990bac5609c7d2d443cfb82e07193a62a4ed`. The independent repository starts a new history. Rules modules, catalogs, historical profiles, storage keys and save schema have the accepted content. The launch candidate was **1.0.0-rc.2**. The changes covered distribution notices, verification, configuration and documentation. [Accepted PR](https://github.com/taikkuus/sword-of-cepheus-character-generator/pull/9) · [Extraction and provenance](SOURCE_TRANSITION.md)
 
 ## Independent repository and deployment status
 
@@ -58,6 +58,16 @@ On the deployed HTTPS URL:
 3. Complete training and resolve a career event. Check touch targets, dice feedback, scrolling and any pending choices.
 4. Refresh and resume the same character at its saved action.
 5. Export JSON, then import the backup as a separate copy. Check that the original remains available.
+
+## Mobile retirement acceptance correction · 1.0.0-rc.3
+
+The numbered material table put long reward descriptions in a column targeted by the shared `white-space: nowrap` rule. The table's intrinsic width widened the implicit grid tracks in the retirement controls and detail panel. At 320 CSS pixels the panel ended at 874 px while its parent ended at 291 px. The Roll heading occupied three lines, and the actions extended off-screen.
+
+The controls, choice forms and benefit details use shrinkable grid tracks. Reward copy wraps normally, while numeric benefit and Service table cells keep compact columns with single-line headings. In the same 320 px case, the panel now ends at 291 px and the actions end at 279 px. The desktop column layout is preserved. [Before at 390 px](screenshots/milestone-7.4/retirement-before-390.png) · [After at 390 px](screenshots/milestone-7.4/retirement-after-390.png)
+
+The independent browser suite now retires a Goblin/Rogue and a Commoner in Chromium and Firefox at 320, 360, 390, 430 and 1280 CSS pixels. It switches career pools and benefit modes, cancels selections, checks wrapping and control bounds, and spends benefits on gold, materials, a skill, a package and a starting allowance. It resolves a bonused Rogue material roll and a Commoner hound choice. It also checks career previews and the rolled Service table. The published-site check can use the previous release to seed a browser-local save on the same origin, then read that save directly from the published candidate in the same browser context. Character generation rules, profiles and the save schema are unchanged.
+
+On a physical phone, refresh the [published candidate](https://taikkuus.github.io/fantasy-lifepath/) and check **About v1.0.0-rc.3**. Resume the Goblin/Rogue character and open **Roll for a material benefit** in the Rogue pool. Check that reward descriptions wrap, **Roll** takes one line, and both the confirm and cancel controls are visible by scrolling vertically. Toggle the bonus if available, switch to gold, return to materials and cancel. Refresh again to verify the same character is available.
 
 ## Owner acceptance and launch drafts
 
