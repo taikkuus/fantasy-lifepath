@@ -28,7 +28,7 @@ python scripts/verify_fantasy_artifact.py dist/site/fantasy-lifepath
 python -m http.server 2027 --bind 127.0.0.1 --directory dist/site
 ```
 
-Open [the local character creator](http://127.0.0.1:2027/fantasy-lifepath/). The build verifies the pinned runtime download and includes it with the static files. For optional local FastAPI and Docker self-hosting, see the separate fallback instructions. [Deployment](docs/DEPLOYMENT.md) · [Development and tests](docs/DEVELOPMENT.md)
+Open [the local character creator](http://127.0.0.1:2027/fantasy-lifepath/). The build verifies the pinned runtime download and includes it with the static files. For optional local FastAPI and Docker self-hosting, see the separate fallback instructions. [Deployment](docs/DEPLOYMENT.md) · [Development and tests](docs/DEVELOPMENT.md) · [Maintainer guide](docs/MAINTAINER-GUIDE.md)
 
 ## Attribution
 
