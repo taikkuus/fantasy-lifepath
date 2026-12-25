@@ -106,7 +106,7 @@ def exercise(browser, site):
 
 if __name__ == "__main__":
     with TemporaryDirectory() as temp, sync_playwright() as pw:
-        for code in ("", "bad.example/path", "synthetic-test"):
+        for code in ("", "-", "bad.example/path", "synthetic-test"):
             with patch.dict(os.environ, GOATCOUNTER_CODE=code):
                 site = build(Path(temp), BASE, ROOT / ".cache/pyodide")
             if code != "synthetic-test":
