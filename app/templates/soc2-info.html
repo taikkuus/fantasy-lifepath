@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  {% if browser_rules %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  {% if browser_rules %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'{% if counter %} {{ counter }}{% endif %}; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">{% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} · Fantasy Lifepath</title>
   <link rel="icon" type="image/png" href="{{ asset('fantasy-lifepath.png') }}">
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('css/soc2.css?v=13') }}">
+  {% if counter %}<script defer src="{{ asset('js/soc2-analytics.js') }}" data-counter="{{ counter }}"></script>{% endif %}
 </head>
 <body class="soc2 fantasy-info">
   <header class="terminal-header">
