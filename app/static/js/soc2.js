@@ -236,7 +236,9 @@ function submit(action) {
         drafts.delete(key);
         drafts.delete(key + ":notes");
       }
+      const completed = character.state.phase !== "done" && updated.state.phase === "done";
       useCharacter(updated);
+      if (completed) document.dispatchEvent(new Event("soc2-completed"));
       byId("phase-title").focus({preventScroll: true});
     }
     catch (error) {
@@ -2464,6 +2466,7 @@ async function downloadCharacter(id) {
   link.href = url;
   link.download = exportName(data.state.name);
   link.click();
+  document.dispatchEvent(new Event("soc2-exported"));
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return data;
 }

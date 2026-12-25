@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  {% if browser_rules %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  {% if browser_rules %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'{% if counter %} {{ counter }}{% endif %}; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">{% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Create and save Sword of Cepheus 2e characters with Fantasy Lifepath, an unofficial community character generator.">
@@ -17,6 +17,7 @@
   <script src="{{ asset('js/soc2-storage.js?v=1') }}" defer></script>
   <script src="{{ asset('js/soc2.js?v=15') }}" defer></script>
   <script src="{{ asset('js/soc2-library.js?v=4') }}" defer></script>
+  {% if counter %}<script defer src="{{ asset('js/soc2-analytics.js') }}" data-counter="{{ counter }}"></script>{% endif %}
 </head>
 <body class="soc2">
   <header class="terminal-header">
@@ -25,6 +26,7 @@
     <nav class="fantasy-info-links" aria-label="App information">
       <a href="{{ route('help') }}">Help</a>
       <a href="{{ route('about') }}">About <span>v{{ fantasy_version }}</span></a>
+      {% if browser_rules %}<button class="btn" popovertarget="analytics">Analytics &amp; privacy</button>{% endif %}
     </nav>
   </header>
   <nav class="save-controls" aria-label="Character saves">
@@ -98,5 +100,9 @@
       <button class="btn delete-save" value="delete">Delete permanently</button>
     </form>
   </dialog>
+  {% if browser_rules %}<div popover id="analytics">
+    <button class="btn" popovertarget="analytics" popovertargetaction="hide">Close</button>
+    {% include "soc2-privacy.html" %}
+  </div>{% endif %}
 </body>
 </html>

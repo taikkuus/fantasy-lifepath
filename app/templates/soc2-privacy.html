@@ -1,0 +1,10 @@
+<section>
+  <h2>Analytics &amp; privacy</h2>
+  {% if counter %}
+  <p>On the official GitHub Pages site, GoatCounter counts generator visits, help views, completed characters and JSON exports. It receives your IP address and browser headers to process counts. We send no character data, page parameters, referrers or user IDs. No tracking cookies. <a href="https://www.goatcounter.com/help/privacy">GoatCounter privacy</a></p>
+  <label><input id="skip-analytics" type="checkbox" checked disabled> Skip future counts in this browser (stored locally)</label>
+  <p id="analytics-status" role="status">Analytics off</p>
+  {% else %}
+  <p>Analytics is disabled in this build. Character data stays in your browser.</p>
+  {% endif %}
+</section>

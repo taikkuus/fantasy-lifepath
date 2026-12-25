@@ -402,3 +402,14 @@
   overflow-wrap: anywhere;
 }
 .soc2 .fantasy-info-main h2 { margin-top: 1.1rem; }
+
+.soc2 #analytics {
+  width: min(32rem, 90vw);
+  max-height: 85dvh;
+  margin: auto;
+  padding: 1rem;
+  background: var(--bg-panel);
+  color: inherit;
+}
+.soc2 #analytics a { color: var(--amber-bright); }
+.soc2 #analytics::backdrop { background: #0008; }

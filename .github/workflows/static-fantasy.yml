@@ -54,6 +54,8 @@ jobs:
       - name: Run native fantasy regression tests
         run: python -m pytest -q tests/test_soc2*.py
       - name: Build the static site at its project path
+        env:
+          GOATCOUNTER_CODE: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && (vars.GOATCOUNTER_CODE || 'fantasy-lifepath') || '' }}
         run: python scripts/build_fantasy.py
       - name: Verify the exact public artifact and record its identity
         run: |

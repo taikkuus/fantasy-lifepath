@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -32,7 +33,7 @@ ENGINE_FILES = (
 ASSET_FILES = (
     "app/static/css/style.css", "app/static/css/soc2.css", "app/static/fantasy-lifepath.png",
     *("app/static/js/" + name + ".js" for name in (
-        "soc2", "soc2-details", "soc2-library", "soc2-settings",
+        "soc2", "soc2-analytics", "soc2-details", "soc2-library", "soc2-settings",
         "soc2-storage", "soc2-worker", "soc2-worker-client",
     )),
 )
@@ -120,10 +121,15 @@ def build(output, base, cache):
         fantasy_version=VERSION, project_url="https://github.com/taikkuus/fantasy-lifepath", route=route, browser_rules=True,
         asset=lambda path: f"{base}static/{path.split('?')[0]}?v={stamp}",
     )
+    code = os.environ.get("GOATCOUNTER_CODE", "")
+    endpoint = ""
+    if base == "/fantasy-lifepath/" and re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", code):
+        endpoint = f"https://{code}.goatcounter.com/count"
     for target, template in TEMPLATES.items():
         destination = site / target
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(templates.get_template(template).render(
+            counter=endpoint if target in ("index.html", "help/index.html") else "",
             catalog=catalog() if target == "index.html" else None, legacy_saves=False,
         ), encoding="utf-8")
     for name, source in NOTICES.items():
